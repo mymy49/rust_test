@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "probe-rs-debug",
+      "request": "launch",
+      "name": "Debug M251SD2AE",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "probe-rs",
+      "runtimeArgs": ["dap-server"],
+      "chip": "M251SD2AE",
+      "chipDescriptionPath": "${workspaceFolder}/targets/NuMicro_M23_Family.yaml",
+      "coreConfigs": [
+        {
+          "coreIndex": 0,
+          "programBinary": "${workspaceFolder}/target/thumbv8m.base-none-eabi/debug/m23-baremetal",
+           "svdFile": "${workspaceFolder}/targets/M251_v1.svd"
+        }
+      ],
+      "flashingConfig": {
+        "flashingEnabled": true,
+        "haltAfterReset": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[build]
+target = "thumbv8m.base-none-eabi"
+
+[target."thumbv8m.base-none-eabi"]
+rustflags = [
+  "-C", "link-arg=-Tlink.x",
+]
+
+runner = "probe-rs run --chip M251SD2AE --chip-description-path ./targets/NuMicro_M23_Family.yaml"
