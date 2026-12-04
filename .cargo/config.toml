@@ -7,3 +7,8 @@ rustflags = [
 ]
 
 runner = "probe-rs run --chip M251SD2AE --chip-description-path ./targets/NuMicro_M23_Family.yaml"
+
+[env]
+YSS_MAX_THREAD = "16"
+YSS_PSP_SIZE = "2048"
+YSS_MSP_SIZE = "2048"
