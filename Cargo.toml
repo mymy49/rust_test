@@ -7,3 +7,6 @@ edition = "2024"
 cortex-m-rt = "0.7.7"
 yss = { path = "yss-rs" }
 yss-nuvoton = { path = "yss-nuvoton-rs", features = ["m251"] }
+
+[patch."https://github.com/mymy49/yss-rs"]
+yss = { path = "yss-rs" }
