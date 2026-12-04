@@ -6,7 +6,7 @@ rustflags = [
   "-C", "link-arg=-Tlink.x",
 ]
 
-runner = "probe-rs run --chip M251SD2AE --chip-description-path ./targets/NuMicro_M23_Family.yaml"
+runner = "probe-rs run --chip M251SD2AE --chip-description-path ./yss-nuvoton-rs/NuMicro_M23_Family.yaml"
 
 [env]
 YSS_MAX_THREAD = "16"

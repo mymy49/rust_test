@@ -91,6 +91,7 @@ version = "0.1.0"
 dependencies = [
  "cortex-m-rt",
  "yss",
+ "yss-nuvoton",
 ]
 
 [[package]]
@@ -205,4 +206,11 @@ version = "0.1.0"
 dependencies = [
  "cortex-m",
  "cortex-m-rt",
+]
+
+[[package]]
+name = "yss-nuvoton"
+version = "0.1.0"
+dependencies = [
+ "yss",
 ]

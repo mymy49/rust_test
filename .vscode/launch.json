@@ -9,12 +9,12 @@
       "runtimeExecutable": "probe-rs",
       "runtimeArgs": ["dap-server"],
       "chip": "M251SD2AE",
-      "chipDescriptionPath": "${workspaceFolder}/targets/NuMicro_M23_Family.yaml",
+      "chipDescriptionPath": "${workspaceFolder}/yss-nuvoton-rs/NuMicro_M23_Family.yaml",
       "coreConfigs": [
         {
           "coreIndex": 0,
           "programBinary": "${workspaceFolder}/target/thumbv8m.base-none-eabi/debug/m23-baremetal",
-           "svdFile": "${workspaceFolder}/targets/M251_v1.svd"
+           "svdFile": "${workspaceFolder}/yss-nuvoton-rs/M251_v1.svd"
         }
       ],
       "flashingConfig": {

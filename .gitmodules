@@ -1,0 +1,6 @@
+[submodule "yss-rs"]
+	path = yss-rs
+	url = https://github.com/mymy49/yss-rs
+[submodule "yss-nuvoton-rs"]
+	path = yss-nuvoton-rs
+	url = https://github.com/mymy49/yss-nuvoton-rs

@@ -5,4 +5,5 @@ edition = "2024"
 
 [dependencies]
 cortex-m-rt = "0.7.7"
-yss = { path = "yss" }
+yss = { path = "yss-rs" }
+yss-nuvoton = { path = "yss-nuvoton-rs", features = ["m251"] }
