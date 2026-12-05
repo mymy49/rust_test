@@ -4,11 +4,11 @@
     {
       "type": "probe-rs-debug",
       "request": "launch",
-      "name": "Debug M251SD2AE",
+      "name": "Debug M251KG6AE",
       "cwd": "${workspaceFolder}",
       "runtimeExecutable": "probe-rs",
       "runtimeArgs": ["dap-server"],
-      "chip": "M251SD2AE",
+      "chip": "M251KG6AE",
       "chipDescriptionPath": "${workspaceFolder}/yss-nuvoton-rs/NuMicro_M23_Family.yaml",
       "coreConfigs": [
         {
