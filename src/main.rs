@@ -17,15 +17,41 @@
 #![no_std]
 #![no_main]
 
+mod bsp;
+
 use core::ffi::c_void;
 use core::ptr;
 use cortex_m_rt::entry;
 use yss::Thread;
+use yss::drv::Gpio;
 
-/// Example worker thread that runs without an external argument.
+/// Performs a simple busy-wait software delay for the specified number of iterations.
 ///
-/// Continuously increments a local 32-bit counter to exercise preemptive
-/// round-robin context switching.
+/// Emits a processor spin-loop hint on each iteration so the compiler does not
+/// optimize the loop away while still allowing preemptive SysTick/PendSV interrupts.
+///
+/// # Arguments
+///
+/// * `count` - Number of spin-loop iterations to wait.
+///
+/// # Notes
+///
+/// - Author: Yoon-Ki Hong
+#[inline(never)]
+fn busy_delay(count: u32)
+{
+	for _ in 0..count
+	{
+		// Emit a CPU spin-loop hint (ARM YIELD) to prevent the compiler from eliding the loop.
+		core::hint::spin_loop();
+	}
+}
+
+/// Example worker thread that periodically toggles the on-board red LED (`PB14`).
+///
+/// Alternates `PB14` between logic high (LED off) and logic low (LED on) with a
+/// software [`busy_delay`] between transitions to demonstrate GPIO output control
+/// under preemptive thread scheduling.
 ///
 /// # Arguments
 ///
@@ -36,12 +62,15 @@ use yss::Thread;
 /// - Author: Yoon-Ki Hong
 extern "C" fn thread_worker(_arg: *mut c_void)
 {
-	let mut count: u32 = 0;
-
 	loop
 	{
-		// Increment local counter with wrap-around to avoid overflow panics.
-		count = count.wrapping_add(1);
+		// Wait, then drive PB14 high (turn off active-low red LED).
+		busy_delay(5_000);
+		bsp::BOARD.gpio_b.set_output(14, true);
+
+		// Wait, then drive PB14 low (turn on active-low red LED).
+		busy_delay(5_000);
+		bsp::BOARD.gpio_b.set_output(14, false);
 	}
 }
 
@@ -86,6 +115,12 @@ fn main() -> !
 {
 	// Initialize stack split (PSP/MSP), global heap, and preemptive scheduler.
 	yss::initialize();
+
+	// Initialize board-level GPIO pins and peripherals.
+	bsp::initialize();
+
+	// Turn on the on-board red LED (PB14 is active-low on NuMaker-M251KG).
+	bsp::BOARD.gpio_b.set_output(14, false);
 
 	// Add a thread without an argument (512-byte stack, signal_lock = false).
 	let _t1 = Thread::add(thread_worker, ptr::null_mut(), 512, false)
