@@ -47,7 +47,8 @@ extern "C" fn thread_worker(_arg: *mut c_void)
 
 /// Example worker thread that receives a mutable pointer to a shared `u32` counter.
 ///
-/// Dereferences `arg` as a `*mut u32` and increments the pointed-to counter in a loop.
+/// Dereferences `arg` as a `*mut u32` and increments the pointed-to counter using
+/// volatile accesses so the update is observable from `main()` across context switches.
 ///
 /// # Arguments
 ///
@@ -58,20 +59,24 @@ extern "C" fn thread_worker(_arg: *mut c_void)
 /// - Author: Yoon-Ki Hong
 extern "C" fn thread_with_arg(arg: *mut c_void)
 {
-	// SAFETY: Caller passes a valid, properly aligned pointer to a static u32 counter.
-	let shared = unsafe { &mut *(arg as *mut u32) };
+	let shared = arg as *mut u32;
 
 	loop
 	{
-		// Increment the shared counter with wrap-around.
-		*shared = shared.wrapping_add(1);
+		// Increment the shared counter with volatile access for cross-thread visibility.
+		unsafe
+		{
+			let val = ptr::read_volatile(shared);
+			ptr::write_volatile(shared, val.wrapping_add(1));
+		}
 	}
 }
 
 /// Application entry point invoked by `cortex-m-rt` after hardware reset.
 ///
-/// Initializes the YSS kernel, spawns two worker threads, and enters the idle
-/// main thread loop.
+/// Initializes the YSS kernel, spawns two worker threads, waits until `thread_with_arg`
+/// increments the shared counter past a threshold, removes `t2` via [`Thread::remove`],
+/// and enters the idle main thread loop.
 ///
 /// # Notes
 ///
@@ -88,9 +93,18 @@ fn main() -> !
 
 	// Add a thread with a pointer argument to a static counter.
 	static mut COUNTER: u32 = 0;
-	let arg_ptr = ptr::addr_of_mut!(COUNTER) as *mut c_void;
-	let _t2 = Thread::add(thread_with_arg, arg_ptr, 512, false)
+	let counter_ptr = ptr::addr_of_mut!(COUNTER);
+	let t2 = Thread::add(thread_with_arg, counter_ptr as *mut c_void, 512, false)
 		.expect("Failed to create thread 2");
+
+	// Let thread 2 run until the shared counter reaches at least 100.
+	while unsafe { ptr::read_volatile(counter_ptr) } < 100
+	{
+		Thread::r#yield();
+	}
+
+	// Remove thread 2 and free its stack; COUNTER should stop incrementing afterward.
+	t2.remove().expect("Failed to remove thread 2");
 
 	// Keep the main thread alive as part of the round-robin scheduling loop.
 	loop
