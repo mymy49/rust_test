@@ -24,6 +24,7 @@ use core::ptr;
 use cortex_m_rt::entry;
 use yss::Thread;
 use yss::drv::Gpio;
+use yss_nuvoton::instance::GPIO_B;
 
 /// Performs a simple busy-wait software delay for the specified number of iterations.
 ///
@@ -66,11 +67,11 @@ extern "C" fn thread_worker(_arg: *mut c_void)
 	{
 		// Wait, then drive PB14 high (turn off active-low red LED).
 		busy_delay(5_000);
-		bsp::BOARD.gpio_b.set_output(14, true);
+		GPIO_B.set_output(14, true);
 
 		// Wait, then drive PB14 low (turn on active-low red LED).
 		busy_delay(5_000);
-		bsp::BOARD.gpio_b.set_output(14, false);
+		GPIO_B.set_output(14, false);
 	}
 }
 
@@ -120,7 +121,7 @@ fn main() -> !
 	bsp::initialize();
 
 	// Turn on the on-board red LED (PB14 is active-low on NuMaker-M251KG).
-	bsp::BOARD.gpio_b.set_output(14, false);
+	GPIO_B.set_output(14, false);
 
 	// Add a thread without an argument (512-byte stack, signal_lock = false).
 	let _t1 = Thread::add(thread_worker, ptr::null_mut(), 512, false)

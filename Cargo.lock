@@ -268,5 +268,6 @@ name = "yss-nuvoton"
 version = "0.1.0"
 dependencies = [
  "critical-section",
+ "volatile-register",
  "yss",
 ]
