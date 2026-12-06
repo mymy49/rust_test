@@ -10,3 +10,17 @@ yss-nuvoton = { path = "yss-nuvoton-rs", features = ["m251"] }
 
 [patch."https://github.com/mymy49/yss-rs"]
 yss = { path = "yss-rs" }
+
+[profile.dev]
+opt-level = 1
+debug = true
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = true
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = true

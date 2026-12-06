@@ -29,6 +29,8 @@ pub fn initialize()
 	GPIO_B.enable_clock(true);
 	GPIO_C.enable_clock(true);
 
+	GPIO_A.enable_interrupt(true);
+
 	// 1. Configure on-board red LED (PB14) as default push-pull output.
 	let _ = GPIO_B.lock().set_as_output_default(14);
 

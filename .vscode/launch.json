@@ -21,6 +21,27 @@
         "flashingEnabled": true,
         "haltAfterReset": true
       }
+    },
+    {
+      "type": "probe-rs-debug",
+      "request": "launch",
+      "name": "Debug M251KG6AE (Release)",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "probe-rs",
+      "runtimeArgs": ["dap-server"],
+      "chip": "M251KG6AE",
+      "chipDescriptionPath": "${workspaceFolder}/yss-nuvoton-rs/NuMicro_M23_Family.yaml",
+      "coreConfigs": [
+        {
+          "coreIndex": 0,
+          "programBinary": "${workspaceFolder}/target/thumbv8m.base-none-eabi/release/m23-baremetal",
+          "svdFile": "${workspaceFolder}/yss-nuvoton-rs/M251_v1.svd"
+        }
+      ],
+      "flashingConfig": {
+        "flashingEnabled": true,
+        "haltAfterReset": true
+      }
     }
   ]
 }
